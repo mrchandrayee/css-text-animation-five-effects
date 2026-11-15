@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d19">
+  <title>CSS Text Animation — Five Effects</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="page-header"><h1>CSS Text Animation</h1></header>
+
+    <section class="effect-card">
+      <div class="preview"><span class="preview-label">PREVIEW</span><div class="gradient-move">Gradient Flow</div><small>Animated Gradient Text</small></div>
+      <div class="code-area">
+        <h2>Gradient Moving Text</h2>
+        <pre><code>&lt;div class="gradient-move"&gt;Gradient Flow&lt;/div&gt;
+
+.gradient-move {
+  background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6, #facc15, #38bdf8);
+  background-size: 300% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: gradientMove 4s linear infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% center; }
+  100% { background-position: 300% center; }
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="effect-card">
+      <div class="preview"><span class="preview-label">PREVIEW</span><div class="rotate-in">Rotate In</div><small>Rotate + Scale Intro</small></div>
+      <div class="code-area">
+        <h2>Rotate In Text</h2>
+        <pre><code>&lt;div class="rotate-in"&gt;Rotate In&lt;/div&gt;
+
+.rotate-in {
+  animation: rotateIn 2s ease-in-out infinite alternate;
+}
+
+@keyframes rotateIn {
+  0% { opacity: 0; transform: rotate(-20deg) scale(.7); }
+  100% { opacity: 1; transform: rotate(0deg) scale(1); }
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="effect-card">
+      <div class="preview"><span class="preview-label">PREVIEW</span><div class="blur-reveal">Blur Reveal</div><small>Blur to Clear Text</small></div>
+      <div class="code-area">
+        <h2>Blur Reveal</h2>
+        <pre><code>&lt;div class="blur-reveal"&gt;Blur Reveal&lt;/div&gt;
+
+.blur-reveal {
+  animation: blurReveal 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes blurReveal {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+    letter-spacing: 8px;
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    letter-spacing: 1px;
+  }
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="effect-card">
+      <div class="preview"><span class="preview-label">PREVIEW</span><div class="flicker">Neon Flicker</div><small>Flickering Neon Sign Effect</small></div>
+      <div class="code-area">
+        <h2>Flicker Neon Text</h2>
+        <pre><code>&lt;div class="flicker"&gt;Neon Flicker&lt;/div&gt;
+
+.flicker {
+  color: #4ade80;
+  text-shadow: 0 0 6px #4ade80, 0 0 18px #4ade80, 0 0 30px #4ade80;
+  animation: flicker 1.8s infinite;
+}
+
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 6px #4ade80, 0 0 18px #4ade80, 0 0 30px #4ade80;
+  }
+  20%, 24%, 55% {
+    opacity: .35;
+    text-shadow: none;
+  }
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="effect-card">
+      <div class="preview perspective"><span class="preview-label">PREVIEW</span><div class="flip3d">3D Flip</div><small>3D Rotating Text</small></div>
+      <div class="code-area">
+        <h2>3D Flip Text</h2>
+        <pre><code>&lt;div class="flip3d"&gt;3D Flip&lt;/div&gt;
+
+.flip3d {
+  display: inline-block;
+  animation: flip3d 2.5s infinite ease-in-out;
+  transform-style: preserve-3d;
+}
+
+@keyframes flip3d {
+  0% { transform: rotateX(0deg) rotateY(0deg); }
+  50% { transform: rotateX(180deg) rotateY(0deg); }
+  100% { transform: rotateX(360deg) rotateY(360deg); }
+}</code></pre>
+      </div>
+    </section>
+
+    <footer><button id="replay" type="button">Replay animations</button><span>Five CSS text effects · No external libraries</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
